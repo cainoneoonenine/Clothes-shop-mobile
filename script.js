@@ -433,7 +433,7 @@ function showCollectionPanel(type) {
   const items = readStore(isCart ? cartKey : favoriteKey);
   layer.querySelector("#floatTitle").textContent = isCart ? "购物车" : "我的收藏";
   layer.querySelector("#floatSubtitle").textContent = isCart
-    ? "已选择的商品"
+    ? "待结算的商品"
     : "已收藏的商品";
   content.innerHTML = items.length
     ? `
@@ -485,10 +485,12 @@ function showCollectionPanel(type) {
               <button class="cart-button js-clear-cart" type="button">清空购物车</button>
               <button class="buy-button" type="button">结账</button>
             </div>`
-          : ""
+          : `<div class="collection-actions single-action">
+              <button class="cart-button js-clear-favorites" type="button">清空收藏</button>
+            </div>`
       }
     `
-    : `<div class="collection-empty">暂无商品<span>可以先去季节页面添加</span></div>`;
+    : `<div class="collection-empty">空空如也<span>可以去商品页面添加</span></div>`;
   layer.classList.add("is-open");
 }
 
@@ -498,6 +500,13 @@ function bindStoreActions() {
       writeStore(cartKey, []);
       updateActionCounts();
       showCollectionPanel("cart");
+      return;
+    }
+
+    if (event.target.closest(".js-clear-favorites")) {
+      writeStore(favoriteKey, []);
+      syncFavoriteButtons();
+      showCollectionPanel("favorites");
       return;
     }
 
@@ -605,11 +614,24 @@ function initHomeCarousel() {
     timerId = window.setInterval(() => goToCard(currentCard + 1), 2000);
   };
 
-  document.querySelector("#homeSlidePrev")?.addEventListener("click", () => {
+  document.querySelectorAll(".home-control-zone").forEach((zone) => {
+    zone.addEventListener("click", (event) => {
+      if (!event.target.closest(".home-slide-button")) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    });
+  });
+
+  document.querySelector("#homeSlidePrev")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
     goToCard(currentCard - 1);
     restartTimer();
   });
-  document.querySelector("#homeSlideNext")?.addEventListener("click", () => {
+  document.querySelector("#homeSlideNext")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
     goToCard(currentCard + 1);
     restartTimer();
   });

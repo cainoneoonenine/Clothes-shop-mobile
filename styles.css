@@ -266,6 +266,35 @@ button {
   padding: 0 0 8px;
 }
 
+.home-control-zone {
+  position: absolute;
+  top: 0;
+  bottom: 8px;
+  z-index: 4;
+  width: clamp(72px, 22vw, 96px);
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.home-control-zone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.home-control-prev {
+  left: 0;
+  justify-content: flex-start;
+  padding-left: 16px;
+}
+
+.home-control-next {
+  right: 0;
+  justify-content: flex-end;
+  padding-right: 16px;
+}
+
 .model-carousel {
   display: flex;
   gap: 0;
@@ -293,12 +322,10 @@ button {
 }
 
 .home-slide-button {
-  position: absolute;
-  top: 50%;
-  z-index: 3;
+  position: relative;
+  z-index: 1;
   width: 38px;
   height: 38px;
-  transform: translateY(-50%);
   border: 1px solid rgba(41, 35, 31, 0.12);
   border-radius: 50%;
   background: rgba(255, 250, 245, 0.86);
@@ -315,16 +342,8 @@ button {
   transform: translateY(-1px);
 }
 
-.home-slide-prev {
-  left: 16px;
-}
-
 .home-slide-prev::before {
   content: "‹";
-}
-
-.home-slide-next {
-  right: 16px;
 }
 
 .home-slide-next::before {
@@ -1175,6 +1194,10 @@ button.icon-action {
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   margin-top: 14px;
+}
+
+.collection-actions.single-action {
+  grid-template-columns: 1fr;
 }
 
 .toast {
